@@ -1,0 +1,2254 @@
+{
+ "schema": 2,
+ "release": "kirkstone",
+ "measured": "2026-11-19",
+ "oe_core_revision": "9687b9409d3a1e121f0f04de856055764d0a392e",
+ "layer": "meta-backport-kirkstone",
+ "builds": {
+  "curl": {
+   "configure": [
+    "autoreconf -fi",
+    "./configure --with-openssl --with-libpsl --with-libssh --disable-ldap --without-brotli --without-zstd --without-nghttp2 --without-libidn2 --without-librtmp"
+   ],
+   "options": {
+    "ares": "--enable-ares,--disable-ares,c-ares,,,threaded-resolver",
+    "brotli": "--with-brotli,--without-brotli,brotli",
+    "builtinmanual": "--enable-manual,--disable-manual",
+    "debug": "--enable-debug,--disable-debug",
+    "dict": "--enable-dict,--disable-dict,",
+    "gnutls": "--with-gnutls,--without-gnutls,gnutls",
+    "gopher": "--enable-gopher,--disable-gopher,",
+    "imap": "--enable-imap,--disable-imap,",
+    "ipv6": "--enable-ipv6,--disable-ipv6,",
+    "krb5": "--with-gssapi,--without-gssapi,krb5",
+    "ldap": "--enable-ldap,--disable-ldap,openldap",
+    "ldaps": "--enable-ldaps,--disable-ldaps,openldap",
+    "libgsasl": "--with-libgsasl,--without-libgsasl,libgsasl",
+    "libidn": "--with-libidn2,--without-libidn2,libidn2",
+    "libssh2": "--with-libssh2,--without-libssh2,libssh2",
+    "mbedtls": "--with-mbedtls=${STAGING_DIR_TARGET},--without-mbedtls,mbedtls",
+    "mqtt": "--enable-mqtt,--disable-mqtt,",
+    "nghttp2": "--with-nghttp2,--without-nghttp2,nghttp2",
+    "nss": "--with-nss,--without-nss,nss",
+    "openssl": "--with-openssl,--without-openssl,openssl",
+    "pop3": "--enable-pop3,--disable-pop3,",
+    "proxy": "--enable-proxy,--disable-proxy,",
+    "random": "--with-random=/dev/urandom,--without-random",
+    "rtmpdump": "--with-librtmp,--without-librtmp,rtmpdump",
+    "rtsp": "--enable-rtsp,--disable-rtsp,",
+    "smb": "--enable-smb,--disable-smb,",
+    "smtp": "--enable-smtp,--disable-smtp,",
+    "telnet": "--enable-telnet,--disable-telnet,",
+    "tftp": "--enable-tftp,--disable-tftp,",
+    "threaded-resolver": "--enable-threaded-resolver,--disable-threaded-resolver,,,,ares",
+    "verbose": "--enable-verbose,--disable-verbose",
+    "zlib": "--with-zlib=${STAGING_LIBDIR}/../,--without-zlib,zlib",
+    "zstd": "--with-zstd,--without-zstd,zstd"
+   }
+  },
+  "expat": {
+   "configure": [
+    "autoreconf -fi",
+    "./configure --without-docbook"
+   ],
+   "options": {}
+  },
+  "glibc": {
+   "configure": [
+    "sed -i -e 's#OECORE_KNOWN_INTERPRETER_NAMES##' elf/readlib.c",
+    "find . -name configure -exec touch {} +",
+    "mkdir -p build && cd build && ../configure --prefix=/usr --disable-werror"
+   ],
+   "options": {}
+  },
+  "gnutls": {
+   "configure": [
+    "GTKDOCIZE=true autoreconf -fi",
+    "./configure --disable-doc --disable-libdane --disable-guile --disable-rpath --enable-openssl-compatibility --enable-local-libopts --with-idn --with-included-libtasn1 --without-p11-kit --without-tpm"
+   ],
+   "options": {}
+  },
+  "libarchive": {
+   "configure": [
+    "autoreconf -fi",
+    "./configure"
+   ],
+   "options": {}
+  },
+  "libpng": {
+   "configure": [
+    "autoreconf -fi",
+    "./configure"
+   ],
+   "options": {}
+  },
+  "libxml2": {
+   "configure": [
+    "autoreconf -fi",
+    "./configure --without-python"
+   ],
+   "options": {
+    "ipv6": "--enable-ipv6,--disable-ipv6,",
+    "python": "--with-python=${PYTHON},--without-python,python3"
+   }
+  },
+  "nghttp2": {
+   "configure": [
+    "autoreconf -fi",
+    "./configure --enable-lib-only"
+   ],
+   "options": {}
+  },
+  "openssh": {
+   "configure": [
+    "autoreconf",
+    "./configure"
+   ],
+   "options": {}
+  },
+  "openssl": {
+   "configure": [
+    "./Configure"
+   ],
+   "options": {}
+  },
+  "sqlite3": {
+   "configure": [
+    "./configure"
+   ],
+   "options": {}
+  },
+  "systemd": {
+   "configure": [
+    "meson setup build -Dmode=release -Dman=false -Dhtml=false"
+   ],
+   "options": {
+    "acl": "-Dacl=true,-Dacl=false,acl",
+    "audit": "-Daudit=true,-Daudit=false,audit",
+    "backlight": "-Dbacklight=true,-Dbacklight=false",
+    "binfmt": "-Dbinfmt=true,-Dbinfmt=false",
+    "bzip2": "-Dbzip2=true,-Dbzip2=false,bzip2",
+    "cgroupv2": "-Ddefault-hierarchy=unified,-Ddefault-hierarchy=hybrid",
+    "coredump": "-Dcoredump=true,-Dcoredump=false",
+    "cryptsetup": "-Dlibcryptsetup=true,-Dlibcryptsetup=false,cryptsetup,,cryptsetup",
+    "dbus": "-Ddbus=true,-Ddbus=false,dbus",
+    "efi": "-Defi=true,-Defi=false",
+    "elfutils": "-Delfutils=true,-Delfutils=false,elfutils",
+    "firstboot": "-Dfirstboot=true,-Dfirstboot=false",
+    "gcrypt": "-Dgcrypt=true,-Dgcrypt=false,libgcrypt",
+    "gnu-efi": "-Dgnu-efi=true -Defi-libdir=${STAGING_LIBDIR} -Defi-includedir=${STAGING_INCDIR}/efi,-Dgnu-efi=false,gnu-efi",
+    "gnutls": "-Dgnutls=true,-Dgnutls=false,gnutls",
+    "gshadow": "-Dgshadow=true,-Dgshadow=false",
+    "hibernate": "-Dhibernate=true,-Dhibernate=false",
+    "homed": "-Dhomed=true,-Dhomed=false",
+    "hostnamed": "-Dhostnamed=true,-Dhostnamed=false",
+    "idn": "-Didn=true,-Didn=false",
+    "ima": "-Dima=true,-Dima=false",
+    "importd": "-Dimportd=true,-Dimportd=false",
+    "iptc": "-Dlibiptc=true,-Dlibiptc=false,iptables",
+    "journal-upload": "-Dlibcurl=true,-Dlibcurl=false,curl",
+    "kmod": "-Dkmod=true,-Dkmod=false,kmod",
+    "ldconfig": "-Dldconfig=true,-Dldconfig=false,,ldconfig",
+    "libidn": "-Dlibidn=true,-Dlibidn=false,libidn,,libidn",
+    "libidn2": "-Dlibidn2=true,-Dlibidn2=false,libidn2,,libidn2",
+    "link-udev-shared": "-Dlink-udev-shared=true,-Dlink-udev-shared=false",
+    "localed": "-Dlocaled=true,-Dlocaled=false",
+    "logind": "-Dlogind=true,-Dlogind=false",
+    "lz4": "-Dlz4=true,-Dlz4=false,lz4",
+    "machined": "-Dmachined=true,-Dmachined=false",
+    "manpages": "-Dman=true,-Dman=false,libxslt-native xmlto-native docbook-xml-dtd4-native docbook-xsl-stylesheets-native",
+    "microhttpd": "-Dmicrohttpd=true,-Dmicrohttpd=false,libmicrohttpd",
+    "myhostname": "-Dnss-myhostname=true,-Dnss-myhostname=false,,libnss-myhostname",
+    "networkd": "-Dnetworkd=true,-Dnetworkd=false",
+    "no-dns-fallback": "-Ddns-servers=",
+    "nss": "-Dnss-systemd=true,-Dnss-systemd=false",
+    "nss-mymachines": "-Dnss-mymachines=true,-Dnss-mymachines=false",
+    "nss-resolve": "-Dnss-resolve=true,-Dnss-resolve=false",
+    "oomd": "-Doomd=true,-Doomd=false",
+    "openssl": "-Dopenssl=true,-Dopenssl=false,openssl",
+    "pam": "-Dpam=true,-Dpam=false,libpam, pam-plugin-unix pam-plugin-loginuid pam-plugin-keyinit",
+    "pcre2": "-Dpcre2=true,-Dpcre2=false,libpcre2",
+    "polkit": "-Dpolkit=true,-Dpolkit=false",
+    "polkit_hostnamed_fallback": ",,,,dbus-broker,polkit",
+    "portabled": "-Dportabled=true,-Dportabled=false",
+    "qrencode": "-Dqrencode=true,-Dqrencode=false,qrencode,,qrencode",
+    "quotacheck": "-Dquotacheck=true,-Dquotacheck=false",
+    "randomseed": "-Drandomseed=true,-Drandomseed=false",
+    "repart": "-Drepart=true,-Drepart=false",
+    "resolved": "-Dresolve=true,-Dresolve=false",
+    "rfkill": "-Drfkill=true,-Drfkill=false",
+    "sbinmerge": "-Dsplit-bin=false,-Dsplit-bin=true",
+    "seccomp": "-Dseccomp=true,-Dseccomp=false,libseccomp",
+    "selinux": "-Dselinux=true,-Dselinux=false,libselinux,initscripts-sushell",
+    "serial-getty-generator": "",
+    "set-time-epoch": "${@build_epoch(d)},-Dtime-epoch=0",
+    "smack": "-Dsmack=true,-Dsmack=false",
+    "sysusers": "-Dsysusers=true,-Dsysusers=false",
+    "sysvinit": "-Dsysvinit-path=${sysconfdir}/init.d -Dsysvrcnd-path=${sysconfdir},-Dsysvinit-path= -Dsysvrcnd-path=,,systemd-compat-units update-rc.d",
+    "timedated": "-Dtimedated=true,-Dtimedated=false",
+    "timesyncd": "-Dtimesyncd=true,-Dtimesyncd=false",
+    "tpm2": "-Dtpm2=true,-Dtpm2=false,tpm2-tss,tpm2-tss libtss2 libtss2-tcti-device",
+    "userdb": "-Duserdb=true,-Duserdb=false",
+    "usrmerge": "-Dsplit-usr=false,-Dsplit-usr=true",
+    "utmp": "-Dutmp=true,-Dutmp=false",
+    "valgrind": "-DVALGRIND=1,,valgrind",
+    "vconsole": "-Dvconsole=true,-Dvconsole=false,,systemd-vconsole-setup",
+    "wheel-group": "-Dwheel-group=true, -Dwheel-group=false",
+    "xdg-autostart": "-Dxdg-autostart=true,-Dxdg-autostart=false",
+    "xkbcommon": "-Dxkbcommon=true,-Dxkbcommon=false,libxkbcommon",
+    "xz": "-Dxz=true,-Dxz=false,xz",
+    "zlib": "-Dzlib=true,-Dzlib=false,zlib",
+    "zstd": "-Dzstd=true,-Dzstd=false,zstd"
+   }
+  },
+  "tiff": {
+   "configure": [],
+   "options": {
+    "check-ycbcr-subsampling": "--enable-check-ycbcr-subsampling,--disable-check-ycbcr-subsampling,,",
+    "chunky-strip-read": "--enable-chunky-strip-read,--disable-chunky-strip-read,,",
+    "cxx": "--enable-cxx,--disable-cxx,,",
+    "extrasample-as-alpha": "--enable-extrasample-as-alpha,--disable-extrasample-as-alpha,,",
+    "jbig": "--enable-jbig,--disable-jbig,jbig,",
+    "jpeg": "--enable-jpeg,--disable-jpeg,jpeg,",
+    "lzma": "--enable-lzma,--disable-lzma,xz,",
+    "strip-chopping": "--enable-strip-chopping,--disable-strip-chopping,,",
+    "webp": "--enable-webp,--disable-webp,libwebp,",
+    "zlib": "--enable-zlib,--disable-zlib,zlib,"
+   }
+  },
+  "util-linux": {
+   "configure": [
+    "GTKDOCIZE=true autoreconf -fi",
+    "./configure --disable-makeinstall-chown --disable-makeinstall-setuid --without-python --without-systemd"
+   ],
+   "options": {}
+  }
+ },
+ "pairs": [
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2025-10966",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "distro-not-affected",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-11856",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-12064",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-13608",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-18924",
+   "state": "inactive",
+   "source": "distro",
+   "level": "",
+   "detail": "",
+   "patches": [
+    "recipes-support/curl/files/curl-CVE-2026-18924.patch"
+   ],
+   "files": [
+    "lib/http2.c"
+   ]
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-19931",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "distro-not-affected",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-4873",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-support/curl/files/curl-CVE-2026-4873.patch"
+   ],
+   "files": [
+    "lib/url.c"
+   ]
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-5545",
+   "state": "inactive",
+   "source": "distro",
+   "level": "",
+   "detail": "",
+   "patches": [
+    "recipes-support/curl/files/curl-CVE-2026-5545.patch"
+   ],
+   "files": [
+    "lib/url.c"
+   ]
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-5773",
+   "state": "closed",
+   "source": "distro",
+   "level": "unmeasured",
+   "detail": "",
+   "patches": [
+    "recipes-support/curl/files/curl-CVE-2026-5773.patch"
+   ],
+   "files": [
+    "lib/smb.c"
+   ]
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-6253",
+   "state": "closed",
+   "source": "distro",
+   "level": "1",
+   "detail": "",
+   "patches": [
+    "recipes-support/curl/files/curl-CVE-2026-6253.patch"
+   ],
+   "files": [
+    "lib/transfer.c",
+    "lib/transfer.h"
+   ]
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-6276",
+   "state": "closed",
+   "source": "distro",
+   "level": "1",
+   "detail": "",
+   "patches": [
+    "recipes-support/curl/files/curl-CVE-2026-6276.patch"
+   ],
+   "files": [
+    "lib/http.c",
+    "lib/url.c",
+    "lib/urldata.h"
+   ]
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-6429",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-7168",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-support/curl/files/curl-CVE-2026-7168.patch"
+   ],
+   "files": [
+    "lib/setopt.c",
+    "lib/vauth/vauth.h"
+   ]
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-80230",
+   "state": "closed",
+   "source": "distro",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-support/curl/files/curl-CVE-2026-80230.patch"
+   ],
+   "files": [
+    "lib/vtls/openssl.c"
+   ]
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-80231",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "distro-not-affected",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-82209",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-8286",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-support/curl/files/curl-CVE-2026-8286.patch"
+   ],
+   "files": [
+    "lib/url.c"
+   ]
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-8458",
+   "state": "closed",
+   "source": "distro",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-support/curl/files/curl-CVE-2026-8458.patch"
+   ],
+   "files": [
+    "lib/curl_sasl.c",
+    "lib/http_negotiate.c",
+    "lib/http_ntlm.c"
+   ]
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-8924",
+   "state": "closed",
+   "source": "upstream",
+   "level": "1",
+   "detail": "",
+   "patches": [
+    "recipes-support/curl/files/CVE-2026-8924.patch"
+   ],
+   "files": [
+    "lib/cookie.c"
+   ]
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-8927",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-8932",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "curl",
+   "version": "7.82.0",
+   "cve": "CVE-2026-9547",
+   "state": "closed",
+   "source": "model",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-support/curl/files/curl-CVE-2026-9547.patch"
+   ],
+   "files": [
+    "lib/vssh/libssh.c"
+   ]
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2025-59375",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-115506",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-117610",
+   "state": "closed",
+   "source": "upstream",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-core/expat/files/CVE-2026-117610.patch"
+   ],
+   "files": [
+    "lib/xmlparse.c"
+   ]
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-118370",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-32776",
+   "state": "closed",
+   "source": "model",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-core/expat/files/expat-CVE-2026-32776.patch"
+   ],
+   "files": [
+    "lib/xmlparse.c"
+   ]
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-32777",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-core/expat/files/CVE-2026-32777.patch"
+   ],
+   "files": [
+    "lib/xmlparse.c"
+   ]
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-32778",
+   "state": "closed",
+   "source": "model",
+   "level": "1",
+   "detail": "",
+   "patches": [
+    "recipes-core/expat/files/expat-CVE-2026-32778.patch"
+   ],
+   "files": [
+    "lib/xmlparse.c"
+   ]
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-41080",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-45186",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-50219",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-56131",
+   "state": "closed",
+   "source": "model",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-core/expat/files/expat-CVE-2026-56131.patch"
+   ],
+   "files": [
+    "lib/xmlparse.c"
+   ]
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-56132",
+   "state": "closed",
+   "source": "model",
+   "level": "1s",
+   "detail": "",
+   "patches": [
+    "recipes-core/expat/files/expat-CVE-2026-56132.patch"
+   ],
+   "files": [
+    "lib/xmlparse.c"
+   ]
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-56403",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-core/expat/files/expat-CVE-2026-56403.patch"
+   ],
+   "files": [
+    "lib/expat.h",
+    "lib/xmlparse.c",
+    "xmlwf/xmlwf.c"
+   ]
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-56404",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-core/expat/files/CVE-2026-56404.patch"
+   ],
+   "files": [
+    "lib/xmlparse.c"
+   ]
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-56405",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-core/expat/files/CVE-2026-56405.patch"
+   ],
+   "files": [
+    "lib/xmlparse.c"
+   ]
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-56406",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-core/expat/files/expat-CVE-2026-56406.patch"
+   ],
+   "files": [
+    "lib/xmlparse.c",
+    "lib/xmltok.h"
+   ]
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-56407",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-core/expat/files/CVE-2026-56407.patch"
+   ],
+   "files": [
+    "lib/xmlparse.c"
+   ]
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-56408",
+   "state": "inactive",
+   "source": "upstream",
+   "level": "",
+   "detail": "",
+   "patches": [
+    "recipes-core/expat/files/CVE-2026-56408.patch"
+   ],
+   "files": [
+    "lib/xmlparse.c"
+   ]
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-56409",
+   "state": "inactive",
+   "source": "model",
+   "level": "",
+   "detail": "",
+   "patches": [
+    "recipes-core/expat/files/expat-CVE-2026-56409.patch"
+   ],
+   "files": [
+    "xmlwf/xmlwf.c"
+   ]
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-56410",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-56411",
+   "state": "closed",
+   "source": "distro",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-core/expat/files/expat-debian-027-CVE-2026-56411-0.patch",
+    "recipes-core/expat/files/expat-debian-028-CVE-2026-56411-1.patch"
+   ],
+   "files": [
+    "xmlwf/xmlwf.c"
+   ]
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-56412",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-66046",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "expat",
+   "version": "2.5.0",
+   "cve": "CVE-2026-76957",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "glibc",
+   "version": "2.35",
+   "cve": "CVE-2026-3904",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "distro-not-affected",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "glibc",
+   "version": "2.35",
+   "cve": "CVE-2026-4046",
+   "state": "closed",
+   "source": "distro",
+   "level": "1",
+   "detail": "",
+   "patches": [
+    "recipes-core/glibc/files/glibc-ubuntu-122-CVE-2026-4046.patch"
+   ],
+   "files": [
+    "iconvdata/Makefile",
+    "iconvdata/ibm1364.c",
+    "iconvdata/tst-bug33980.c"
+   ]
+  },
+  {
+   "package": "glibc",
+   "version": "2.35",
+   "cve": "CVE-2026-4437",
+   "state": "closed",
+   "source": "upstream",
+   "level": "1",
+   "detail": "",
+   "patches": [
+    "recipes-core/glibc/files/CVE-2026-4437.patch"
+   ],
+   "files": [
+    "resolv/Makefile",
+    "resolv/nss_dns/dns-host.c",
+    "resolv/tst-resolv-dns-section.c"
+   ]
+  },
+  {
+   "package": "glibc",
+   "version": "2.35",
+   "cve": "CVE-2026-4438",
+   "state": "closed",
+   "source": "model",
+   "level": "1",
+   "detail": "",
+   "patches": [
+    "recipes-core/glibc/files/glibc-CVE-2026-4438.patch"
+   ],
+   "files": [
+    "resolv/Makefile",
+    "resolv/nss_dns/dns-host.c",
+    "resolv/tst-resolv-invalid-ptr.c"
+   ]
+  },
+  {
+   "package": "glibc",
+   "version": "2.35",
+   "cve": "CVE-2026-5435",
+   "state": "closed",
+   "source": "distro",
+   "level": "unmeasured",
+   "detail": "",
+   "patches": [
+    "recipes-core/glibc/files/glibc-ubuntu-129-CVE-2026-5435.patch"
+   ],
+   "files": [
+    "resolv/ns_print.c"
+   ]
+  },
+  {
+   "package": "glibc",
+   "version": "2.35",
+   "cve": "CVE-2026-5450",
+   "state": "closed",
+   "source": "upstream",
+   "level": "1",
+   "detail": "",
+   "patches": [
+    "recipes-core/glibc/files/CVE-2026-5450.patch"
+   ],
+   "files": [
+    "stdio-common/Makefile",
+    "stdio-common/tst-vfscanf-bz34008.c",
+    "stdio-common/vfscanf-internal.c"
+   ]
+  },
+  {
+   "package": "glibc",
+   "version": "2.35",
+   "cve": "CVE-2026-5928",
+   "state": "closed",
+   "source": "distro",
+   "level": "1",
+   "detail": "",
+   "patches": [
+    "recipes-core/glibc/files/glibc-ubuntu-124-CVE-2026-5928.patch"
+   ],
+   "files": [
+    "libio/Makefile",
+    "libio/bug-wgenops-bz33998.c",
+    "libio/wgenops.c"
+   ]
+  },
+  {
+   "package": "glibc",
+   "version": "2.35",
+   "cve": "CVE-2026-6238",
+   "state": "closed",
+   "source": "distro",
+   "level": "unmeasured",
+   "detail": "",
+   "patches": [
+    "recipes-core/glibc/files/glibc-ubuntu-125-CVE-2026-6238-pre1.patch",
+    "recipes-core/glibc/files/glibc-ubuntu-126-CVE-2026-6238-pre2.patch",
+    "recipes-core/glibc/files/glibc-ubuntu-127-CVE-2026-6238-pre3.patch",
+    "recipes-core/glibc/files/glibc-ubuntu-128-CVE-2026-6238-pre4.patch",
+    "recipes-core/glibc/files/glibc-ubuntu-130-CVE-2026-6238-1.patch",
+    "recipes-core/glibc/files/glibc-ubuntu-131-CVE-2026-6238-2.patch"
+   ],
+   "files": [
+    "include/resolv.h",
+    "resolv/Makefile",
+    "resolv/ns_print.c",
+    "resolv/res_debug.c",
+    "resolv/tst-ns_sprintrr.c"
+   ]
+  },
+  {
+   "package": "gnutls",
+   "version": "3.7.4",
+   "cve": "CVE-2026-1584",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "distro-not-affected",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "gnutls",
+   "version": "3.7.4",
+   "cve": "CVE-2026-33845",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "gnutls",
+   "version": "3.7.4",
+   "cve": "CVE-2026-3832",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-support/gnutls/files/gnutls-CVE-2026-3832.patch"
+   ],
+   "files": [
+    "lib/cert-session.c",
+    "lib/ocsp-api.c",
+    "src/ocsptool-common.c"
+   ]
+  },
+  {
+   "package": "gnutls",
+   "version": "3.7.4",
+   "cve": "CVE-2026-3833",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "gnutls",
+   "version": "3.7.4",
+   "cve": "CVE-2026-42009",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "gnutls",
+   "version": "3.7.4",
+   "cve": "CVE-2026-42010",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-support/gnutls/files/gnutls-CVE-2026-42010.patch"
+   ],
+   "files": [
+    "lib/auth/rsa_psk.c"
+   ]
+  },
+  {
+   "package": "libarchive",
+   "version": "3.6.2",
+   "cve": "CVE-2026-4424",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-extended/libarchive/files/CVE-2026-4424-1.patch",
+    "recipes-extended/libarchive/files/CVE-2026-4424-2.patch"
+   ],
+   "files": [
+    "libarchive/archive_read_support_format_rar.c"
+   ]
+  },
+  {
+   "package": "libarchive",
+   "version": "3.6.2",
+   "cve": "CVE-2026-4426",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-extended/libarchive/files/CVE-2026-4426.patch"
+   ],
+   "files": [
+    "libarchive/archive_read_support_format_iso9660.c"
+   ]
+  },
+  {
+   "package": "libarchive",
+   "version": "3.6.2",
+   "cve": "CVE-2026-5121",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "separate",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "libarchive",
+   "version": "3.6.2",
+   "cve": "CVE-2026-5745",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-extended/libarchive/files/CVE-2026-5745.patch"
+   ],
+   "files": [
+    "libarchive/archive_acl.c"
+   ]
+  },
+  {
+   "package": "libpng",
+   "version": "1.6.39",
+   "cve": "CVE-2026-33416",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-multimedia/libpng/files/libpng-debian-012-CVE-2026-33416-part1.patch",
+    "recipes-multimedia/libpng/files/libpng-debian-013-CVE-2026-33416-part2.patch",
+    "recipes-multimedia/libpng/files/libpng-debian-014-CVE-2026-33416-part3.patch",
+    "recipes-multimedia/libpng/files/libpng-debian-015-CVE-2026-33416-part4.patch",
+    "recipes-multimedia/libpng/files/libpng-debian-019-CVE-2026-33416-regression-fix.patch",
+    "recipes-multimedia/libpng/files/libpng-debian-020-CVE-2026-33416-regression-fix-test.patch"
+   ],
+   "files": [
+    "contrib/libtests/pnggetset.c",
+    "pngread.c",
+    "pngrtran.c",
+    "pngrutil.c",
+    "pngset.c",
+    "pngwrite.c"
+   ]
+  },
+  {
+   "package": "libpng",
+   "version": "1.6.39",
+   "cve": "CVE-2026-33636",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "libpng",
+   "version": "1.6.39",
+   "cve": "CVE-2026-34757",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-multimedia/libpng/files/libpng-debian-017-CVE-2026-34757-part1.patch",
+    "recipes-multimedia/libpng/files/libpng-debian-018-CVE-2026-34757-part2.patch"
+   ],
+   "files": [
+    "CMakeLists.txt",
+    "Makefile.am",
+    "contrib/libtests/pnggetset.c",
+    "pngset.c",
+    "tests/pnggetset"
+   ]
+  },
+  {
+   "package": "libxml2",
+   "version": "2.9.14",
+   "cve": "CVE-2025-8732",
+   "state": "closed",
+   "source": "model",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-core/libxml/files/libxml2-CVE-2025-8732.patch"
+   ],
+   "files": [
+    "catalog.c",
+    "result/catalogs/recursive"
+   ]
+  },
+  {
+   "package": "libxml2",
+   "version": "2.9.14",
+   "cve": "CVE-2026-11979",
+   "state": "closed",
+   "source": "upstream",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-core/libxml/files/CVE-2026-11979.patch"
+   ],
+   "files": [
+    "xmlcatalog.c"
+   ]
+  },
+  {
+   "package": "libxml2",
+   "version": "2.9.14",
+   "cve": "CVE-2026-6653",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-core/libxml/files/libxml2-CVE-2026-6653.patch"
+   ],
+   "files": [
+    "SAX2.c",
+    "entities.c",
+    "include/libxml/entities.h",
+    "include/libxml/parser.h",
+    "parser.c",
+    "parserInternals.c",
+    "testrecurse.c"
+   ]
+  },
+  {
+   "package": "libxml2",
+   "version": "2.9.14",
+   "cve": "CVE-2026-86137",
+   "state": "closed",
+   "source": "model",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-core/libxml/files/libxml2-CVE-2026-86137.patch"
+   ],
+   "files": [
+    "xmlregexp.c"
+   ]
+  },
+  {
+   "package": "libxml2",
+   "version": "2.9.14",
+   "cve": "CVE-2026-86138",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-core/libxml/files/CVE-2026-86138.patch"
+   ],
+   "files": [
+    "dict.c"
+   ]
+  },
+  {
+   "package": "libxml2",
+   "version": "2.9.14",
+   "cve": "CVE-2026-86139",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "distro-not-affected",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "libxml2",
+   "version": "2.9.14",
+   "cve": "CVE-2026-86140",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-core/libxml/files/CVE-2026-86140.patch"
+   ],
+   "files": [
+    "valid.c"
+   ]
+  },
+  {
+   "package": "libxml2",
+   "version": "2.9.14",
+   "cve": "CVE-2026-86141",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "distro-not-affected",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "libxml2",
+   "version": "2.9.14",
+   "cve": "CVE-2026-86142",
+   "state": "closed",
+   "source": "model",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-core/libxml/files/libxml2-CVE-2026-86142.patch"
+   ],
+   "files": [
+    "xpointer.c"
+   ]
+  },
+  {
+   "package": "libxml2",
+   "version": "2.9.14",
+   "cve": "CVE-2026-86143",
+   "state": "closed",
+   "source": "model",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-core/libxml/files/libxml2-CVE-2026-86143.patch"
+   ],
+   "files": [
+    "xmlIO.c"
+   ]
+  },
+  {
+   "package": "libxml2",
+   "version": "2.9.14",
+   "cve": "CVE-2026-86144",
+   "state": "closed",
+   "source": "model",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-core/libxml/files/libxml2-CVE-2026-86144.patch"
+   ],
+   "files": [
+    "result/XInclude/issue1120-1.xml.err",
+    "result/XInclude/issue1120-2.xml.err",
+    "xinclude.c"
+   ]
+  },
+  {
+   "package": "nghttp2",
+   "version": "1.47.0",
+   "cve": "CVE-2026-27135",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-support/nghttp2/files/nghttp2-CVE-2026-27135.patch"
+   ],
+   "files": [
+    "lib/nghttp2_session.c"
+   ]
+  },
+  {
+   "package": "nghttp2",
+   "version": "1.47.0",
+   "cve": "CVE-2026-58055",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "openssh",
+   "version": "8.9p1",
+   "cve": "CVE-2026-123158",
+   "state": "closed",
+   "source": "upstream",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssh/files/CVE-2026-123158.patch"
+   ],
+   "files": [
+    "auth-passwd.c",
+    "openbsd-compat/port-uw.c",
+    "openbsd-compat/xcrypt.c"
+   ]
+  },
+  {
+   "package": "openssh",
+   "version": "8.9p1",
+   "cve": "CVE-2026-35385",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssh/files/openssh-ubuntu-043-CVE-2026-35385.patch"
+   ],
+   "files": [
+    "scp.c"
+   ]
+  },
+  {
+   "package": "openssh",
+   "version": "8.9p1",
+   "cve": "CVE-2026-35387",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssh/files/openssh-CVE-2026-35387.patch"
+   ],
+   "files": [
+    "auth2-hostbased.c",
+    "auth2-pubkey.c",
+    "sshconnect2.c"
+   ]
+  },
+  {
+   "package": "openssh",
+   "version": "8.9p1",
+   "cve": "CVE-2026-35388",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssh/files/openssh-ubuntu-047-CVE-2026-35388.patch"
+   ],
+   "files": [
+    "mux.c"
+   ]
+  },
+  {
+   "package": "openssh",
+   "version": "8.9p1",
+   "cve": "CVE-2026-35414",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssh/files/openssh-CVE-2026-35387.patch"
+   ],
+   "files": [
+    "auth2-hostbased.c",
+    "auth2-pubkey.c",
+    "sshconnect2.c"
+   ]
+  },
+  {
+   "package": "openssh",
+   "version": "8.9p1",
+   "cve": "CVE-2026-59995",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssh/files/openssh-ubuntu-048-CVE-2026-59995.patch"
+   ],
+   "files": [
+    "sftp.c"
+   ]
+  },
+  {
+   "package": "openssh",
+   "version": "8.9p1",
+   "cve": "CVE-2026-59996",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssh/files/openssh-ubuntu-049-CVE-2026-59996.patch"
+   ],
+   "files": [
+    "scp.c"
+   ]
+  },
+  {
+   "package": "openssh",
+   "version": "8.9p1",
+   "cve": "CVE-2026-59997",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssh/files/openssh-ubuntu-050-CVE-2026-59997.patch"
+   ],
+   "files": [
+    "session.c"
+   ]
+  },
+  {
+   "package": "openssh",
+   "version": "8.9p1",
+   "cve": "CVE-2026-59999",
+   "state": "closed",
+   "source": "distro",
+   "level": "unmeasured",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssh/files/openssh-ubuntu-052-CVE-2026-59999.patch"
+   ],
+   "files": [
+    "serverloop.c"
+   ]
+  },
+  {
+   "package": "openssh",
+   "version": "8.9p1",
+   "cve": "CVE-2026-60000",
+   "state": "inactive",
+   "source": "model",
+   "level": "",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssh/files/openssh-CVE-2026-60000.patch"
+   ],
+   "files": [
+    "auth2-gss.c"
+   ]
+  },
+  {
+   "package": "openssh",
+   "version": "8.9p1",
+   "cve": "CVE-2026-60001",
+   "state": "closed",
+   "source": "model",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssh/files/openssh-CVE-2026-60001.patch"
+   ],
+   "files": [
+    "auth.h",
+    "auth2-chall.c",
+    "auth2-gss.c",
+    "auth2.c"
+   ]
+  },
+  {
+   "package": "openssh",
+   "version": "8.9p1",
+   "cve": "CVE-2026-60002",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "separate",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "openssh",
+   "version": "8.9p1",
+   "cve": "CVE-2026-73281",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssh/files/openssh-ubuntu-057-CVE-2026-73281.patch"
+   ],
+   "files": [
+    "ssh-agent.c"
+   ]
+  },
+  {
+   "package": "openssh",
+   "version": "8.9p1",
+   "cve": "CVE-2026-73282",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssh/files/openssh-ubuntu-058-CVE-2026-73282.patch"
+   ],
+   "files": [
+    "ssh.c"
+   ]
+  },
+  {
+   "package": "openssh",
+   "version": "8.9p1",
+   "cve": "CVE-2026-73283",
+   "state": "closed",
+   "source": "distro",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssh/files/openssh-ubuntu-059-CVE-2026-73283.patch"
+   ],
+   "files": [
+    "serverloop.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-28387",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-28387.patch"
+   ],
+   "files": [
+    "crypto/x509/x509_vfy.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-28388",
+   "state": "closed",
+   "source": "upstream",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-28388.patch"
+   ],
+   "files": [
+    "crypto/x509/x509_vfy.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-28389",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-28389.patch"
+   ],
+   "files": [
+    "crypto/cms/cms_dh.c",
+    "crypto/cms/cms_ec.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-28390",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-28390.patch"
+   ],
+   "files": [
+    "crypto/cms/cms_rsa.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-31789",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-31789.patch"
+   ],
+   "files": [
+    "crypto/o_str.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-31790",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-31790.patch"
+   ],
+   "files": [
+    "providers/implementations/kem/rsa_kem.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-34180",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-34180.patch"
+   ],
+   "files": [
+    "crypto/asn1/tasn_dec.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-34182",
+   "state": "closed",
+   "source": "model",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/openssl-CVE-2026-34182.patch"
+   ],
+   "files": [
+    "crypto/cms/cms_enc.c",
+    "crypto/cms/cms_env.c",
+    "crypto/cms/cms_local.h"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-35189",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-35189.patch"
+   ],
+   "files": [
+    "crypto/x509/v3_crld.c",
+    "crypto/x509/v3_purp.c",
+    "crypto/x509/x509_vfy.c",
+    "include/crypto/x509.h"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-42766",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-42766.patch"
+   ],
+   "files": [
+    "crypto/cms/cms_pwri.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-42767",
+   "state": "closed",
+   "source": "distro",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/openssl-CVE-2026-42767.patch"
+   ],
+   "files": [
+    "crypto/crmf/crmf_lib.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-42770",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-42770.patch"
+   ],
+   "files": [
+    "providers/implementations/exchange/dh_exch.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-45445",
+   "state": "closed",
+   "source": "upstream",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-45445.patch"
+   ],
+   "files": [
+    "providers/implementations/ciphers/cipher_aes_ocb.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-45446",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-45447",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-45447.patch"
+   ],
+   "files": [
+    "crypto/pkcs7/pk7_smime.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-54872",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-54874",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-63072",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-63072.patch"
+   ],
+   "files": [
+    "crypto/cms/cms_kari.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-63074",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-63074.patch"
+   ],
+   "files": [
+    "crypto/cmp/cmp_vfy.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-63076",
+   "state": "closed",
+   "source": "upstream",
+   "level": "1",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-63076.patch"
+   ],
+   "files": [
+    "crypto/cmp/cmp_protect.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-7383",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-7383.patch"
+   ],
+   "files": [
+    "crypto/asn1/a_mbstr.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-75803",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-75803.patch"
+   ],
+   "files": [
+    "providers/implementations/ciphers/cipher_aes_ocb.c",
+    "providers/implementations/ciphers/cipher_chacha20_poly1305.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-75805",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-75805.patch"
+   ],
+   "files": [
+    "crypto/cmp/cmp_client.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-75806",
+   "state": "closed",
+   "source": "distro",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/openssl-CVE-2026-75806.patch"
+   ],
+   "files": [
+    "ssl/record/record.h",
+    "ssl/record/ssl3_record.c",
+    "ssl/t1_enc.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-77696",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-84782",
+   "state": "closed",
+   "source": "upstream",
+   "level": "1",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-84782.patch"
+   ],
+   "files": [
+    "ssl/d1_lib.c",
+    "ssl/statem/statem_dtls.c"
+   ]
+  },
+  {
+   "package": "openssl",
+   "version": "3.0.19",
+   "cve": "CVE-2026-9076",
+   "state": "closed",
+   "source": "upstream",
+   "level": "2",
+   "detail": "",
+   "patches": [
+    "recipes-connectivity/openssl/files/CVE-2026-9076.patch"
+   ],
+   "files": [
+    "crypto/cms/cms_pwri.c"
+   ]
+  },
+  {
+   "package": "sqlite3",
+   "version": "3.38.5",
+   "cve": "CVE-2026-11822",
+   "state": "closed",
+   "source": "upstream",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-support/sqlite/files/sqlite3-CVE-2026-11822.patch"
+   ],
+   "files": [
+    "sqlite3.c"
+   ]
+  },
+  {
+   "package": "sqlite3",
+   "version": "3.38.5",
+   "cve": "CVE-2026-11824",
+   "state": "closed",
+   "source": "upstream",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-support/sqlite/files/sqlite3-CVE-2026-11822.patch"
+   ],
+   "files": [
+    "sqlite3.c"
+   ]
+  },
+  {
+   "package": "sqlite3",
+   "version": "3.38.5",
+   "cve": "CVE-2026-119371",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "sqlite3",
+   "version": "3.38.5",
+   "cve": "CVE-2026-119372",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "sqlite3",
+   "version": "3.38.5",
+   "cve": "CVE-2026-119373",
+   "state": "closed",
+   "source": "upstream",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-support/sqlite/files/sqlite3-CVE-2026-119373.patch"
+   ],
+   "files": [
+    "sqlite3.c"
+   ]
+  },
+  {
+   "package": "sqlite3",
+   "version": "3.38.5",
+   "cve": "CVE-2026-119374",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "sqlite3",
+   "version": "3.38.5",
+   "cve": "CVE-2026-119375",
+   "state": "closed",
+   "source": "upstream",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-support/sqlite/files/sqlite3-CVE-2026-119375.patch"
+   ],
+   "files": [
+    "sqlite3.c"
+   ]
+  },
+  {
+   "package": "sqlite3",
+   "version": "3.38.5",
+   "cve": "CVE-2026-119376",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "sqlite3",
+   "version": "3.38.5",
+   "cve": "CVE-2026-119377",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "sqlite3",
+   "version": "3.38.5",
+   "cve": "CVE-2026-119378",
+   "state": "closed",
+   "source": "upstream",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-support/sqlite/files/sqlite3-CVE-2026-119378.patch"
+   ],
+   "files": [
+    "sqlite3.c"
+   ]
+  },
+  {
+   "package": "sqlite3",
+   "version": "3.38.5",
+   "cve": "CVE-2026-119379",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "sqlite3",
+   "version": "3.38.5",
+   "cve": "CVE-2026-119591",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "systemd",
+   "version": "250.14",
+   "cve": "CVE-2026-29111",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "systemd",
+   "version": "250.14",
+   "cve": "CVE-2026-40225",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "systemd",
+   "version": "250.14",
+   "cve": "CVE-2026-40226",
+   "state": "closed",
+   "source": "upstream",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-core/systemd/files/CVE-2026-40226-1.patch",
+    "recipes-core/systemd/files/CVE-2026-40226-2.patch"
+   ],
+   "files": [
+    "src/nspawn/nspawn-mount.c",
+    "src/nspawn/nspawn.c"
+   ]
+  },
+  {
+   "package": "tiff",
+   "version": "4.3.0",
+   "cve": "CVE-2023-52355",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "no-code-change",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "tiff",
+   "version": "4.3.0",
+   "cve": "CVE-2026-4775",
+   "state": "open",
+   "source": "",
+   "level": "",
+   "detail": "",
+   "patches": [],
+   "files": []
+  },
+  {
+   "package": "util-linux",
+   "version": "2.37.4",
+   "cve": "CVE-2026-13595",
+   "state": "closed",
+   "source": "model",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-core/util-linux/files/util-linux-CVE-2026-13595.patch"
+   ],
+   "files": [
+    "libblkid/src/partitions/partitions.c"
+   ]
+  },
+  {
+   "package": "util-linux",
+   "version": "2.37.4",
+   "cve": "CVE-2026-27456",
+   "state": "closed",
+   "source": "distro",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-core/util-linux/files/util-linux-CVE-2026-27456.patch"
+   ],
+   "files": [
+    "include/loopdev.h",
+    "lib/loopdev.c",
+    "libmount/src/context_loopdev.c"
+   ]
+  },
+  {
+   "package": "util-linux",
+   "version": "2.37.4",
+   "cve": "CVE-2026-3184",
+   "state": "closed",
+   "source": "upstream",
+   "level": "3",
+   "detail": "",
+   "patches": [
+    "recipes-core/util-linux/files/CVE-2026-3184.patch"
+   ],
+   "files": [
+    "login-utils/login.c"
+   ]
+  }
+ ]
+}

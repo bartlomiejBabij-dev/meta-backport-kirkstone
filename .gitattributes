@@ -1,0 +1,2 @@
+# The patches must reach BitBake byte for byte: no line-ending conversion, on any platform.
+* -text
