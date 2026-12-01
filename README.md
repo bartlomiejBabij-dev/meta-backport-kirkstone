@@ -2,7 +2,7 @@
 
 Security backports for Yocto 4.0 (kirkstone), which is past its community end of life, with the evidence for every patch written into the patch itself.
 
-We measured **142 (package, CVE) pairs** in 14 base packages at the versions OE-core kirkstone builds (revision `9687b9409d3a`), each with a fix commit named by a public source (vulnerability data of 2026-11-19). **91** have a patch in this layer that passes the same pipeline; 5 more are applied but compile to nothing in the configuration we built, and 46 stay open. The layer holds 108 patches for 13 recipes.
+We measured **142 (package, CVE) pairs** in 14 base packages at the versions OE-core kirkstone builds (revision `9687b9409d3a`), each with a fix commit named by a public source (vulnerability data of 2026-11-19). **91** have a patch in this layer that passes the same pipeline; 5 more are applied but compile to nothing in our reference build configuration (the settings we used to build and test each package), and 46 stay open. The layer holds 108 patches for 13 recipes.
 
 A patch is kept only when it applies after the recipe's own patches and the earlier patches of the series, the series builds, the package's tests give the same result as without it, the sanitizers report nothing new and the compiled code changes. See [BENCHMARK.md](BENCHMARK.md) for the full result and its limits, and [catalog-kirkstone.json](catalog-kirkstone.json) for every pair.
 
@@ -47,7 +47,7 @@ A source is chosen by a fixed rule: the upstream commit that applies unchanged, 
 
 ## How the packages were built
 
-Natively on x86-64, from the source of each recipe with the recipe's own patches, with the upstream build system and a few options of ours: the default configuration of our pipeline, not a product's `PACKAGECONFIG`. A patch is active or inactive in that configuration.
+Natively on x86-64, from the source of each recipe with the recipe's own patches, with the upstream build system and a few options of ours: that is our reference build configuration, not a product's `PACKAGECONFIG`. A patch is active or inactive in that configuration.
 
 | Package | Configure |
 |---|---|
