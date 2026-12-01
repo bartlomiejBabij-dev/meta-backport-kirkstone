@@ -8,13 +8,15 @@ Dane o podatnościach z 2026-11-19, pomiar do 2026-11-25. Wersja polska; [Englis
 
 ## Wynik
 
+„Nasza referencyjna konfiguracja builda” (po angielsku „our reference build configuration”) to ustawienia, w których budowaliśmy i testowaliśmy każdy pakiet.
+
 | Status pary | Par |
 |---|---|
 | zamknięta: łatka w jednej serii warstwy, przechodzi sędziów | **91** |
 | w tym: commit upstream, bez modelu | 42 |
 | w tym: łatka dystrybucji | 35 |
 | w tym: port wykonany przez model językowy | 14 |
-| łatka nałożona, ale nieaktywna w zbadanej konfiguracji | 5 |
+| łatka nałożona, ale nieaktywna w naszej referencyjnej konfiguracji builda | 5 |
 | otwarta: łatka przechodzi sędziów osobno, nie weszła do serii warstwy | 2 |
 | otwarta: dystrybucja ocenia swoją wersję jako niedotkniętą | 7 |
 | otwarta: poprawka upstream nie zmienia kodu | 1 |
@@ -57,7 +59,7 @@ Skaner, dopasowanie CVE do wersji i wskazanie commitu naprawczego są determinis
 
 - To pomiar, nie deklaracja gotowości: nie twierdzimy, że łatki nadają się do produkcji. Nikt nie przeglądał ich pod kątem wdrożenia i żadna nie była uruchomiona na urządzeniu.
 - „Zamknięta” znaczy „łatka przechodzi sędziów w tym potoku”, a nie „podatność usunięta”. Poziom 3 mówi wprost, że zmienionego kodu nie wykonał żaden test.
-- Build i testy są natywne (x86-64), na źródle receptury z jej własnymi łatkami, systemem budowania upstream z kilkoma opcjami potoku: to domyślna konfiguracja potoku, nie `PACKAGECONFIG` produktu (polecenia configure każdego pakietu są w `catalog-kirkstone.json`, w polu `builds`). Kompilacja systemem budowania dla architektury docelowej (qemuarm) przeszła dla 12 z 13 receptur warstwy i nie obejmuje testów.
+- Build i testy są natywne (x86-64), na źródle receptury z jej własnymi łatkami, systemem budowania upstream z kilkoma opcjami potoku: to nasza referencyjna konfiguracja builda, nie `PACKAGECONFIG` produktu (polecenia configure każdego pakietu są w `catalog-kirkstone.json`, w polu `builds`). Kompilacja systemem budowania dla architektury docelowej (qemuarm) przeszła dla 12 z 13 receptur warstwy i nie obejmuje testów.
 - Zestawy testów części pakietów są okrojone, a sanitizery nie objęły wszystkich receptur; brak zgłoszeń znaczy tyle, ile wykonują testy.
 - Poziom 2 liczy parę już przy jednej wykonanej zmienionej linii.
 - W jednym pakiecie receptura buduje jeden wygenerowany plik źródłowy; commit upstream jest tam przenoszony po treści, bez zmiany linii, a jedynym testem są cztery zapytania.
@@ -78,13 +80,15 @@ Vulnerability data of 2026-11-19, measured up to 2026-11-25.
 
 ## Result
 
+"Our reference build configuration" below means the settings we used to build and test each package.
+
 | Status of the pair | Pairs |
 |---|---|
 | closed: a patch in the layer's one series passes the judges | **91** |
 | of which: upstream commit, no model | 42 |
 | of which: distribution patch | 35 |
 | of which: port by a language model | 14 |
-| patch applied but inactive in the configuration examined | 5 |
+| patch applied but inactive in our reference build configuration | 5 |
 | open: a patch passes the judges on its own, not in the layer's series | 2 |
 | open: a distribution rates its version as not affected | 7 |
 | open: the upstream fix changes no code | 1 |
@@ -127,7 +131,7 @@ The scanner, the matching of a CVE to a version and the choice of the fix commit
 
 - This is a measurement, not a statement of readiness: we do not claim the patches are fit for production. Nobody reviewed them for deployment and none ran on a device.
 - "Closed" means "a patch passes the judges of this pipeline", not "the vulnerability is gone". Level 3 says plainly that no test executed the changed code.
-- Build and tests are native (x86-64), on the recipe's source with its own patches, with the upstream build system and a few options of ours: the default configuration of our pipeline, not a product's `PACKAGECONFIG` (`catalog-kirkstone.json` lists the configure commands of every package under `builds`). The build system's compile task for the target architecture (qemuarm) passed for 12 of the layer's 13 recipes and runs no tests.
+- Build and tests are native (x86-64), on the recipe's source with its own patches, with the upstream build system and a few options of ours: our reference build configuration, not a product's `PACKAGECONFIG` (`catalog-kirkstone.json` lists the configure commands of every package under `builds`). The build system's compile task for the target architecture (qemuarm) passed for 12 of the layer's 13 recipes and runs no tests.
 - The test suites of some packages are cut down and the sanitizers did not cover every recipe; no report means as much as the tests execute.
 - Level 2 counts a pair as soon as one changed line was executed.
 - For one package the recipe builds a single generated source file; the upstream commit is moved onto it by content, with no line changed, and four queries are its only test.
