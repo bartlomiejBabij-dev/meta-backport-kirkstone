@@ -77,4 +77,4 @@ MIT for the metadata of the layer and these documents; every patch stays under t
 
 ## Contact
 
-PatchProvenance: <https://patchprovenance.com>, <patch.provenance@pm.me>. The layer and the benchmark are free; a paid audit cuts the layer to one image and writes the report and a draft VEX document for it.
+PatchProvenance: <https://patchprovenance.com>, <contact@patchprovenance.com>. The layer and the benchmark are free; a paid audit cuts the layer to one image and writes the report and a draft VEX document for it.
