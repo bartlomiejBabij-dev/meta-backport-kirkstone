@@ -66,6 +66,8 @@ Skaner, dopasowanie CVE do wersji i wskazanie commitu naprawczego są determinis
 - Pary i zakresy wersji pochodzą z publicznych danych o podatnościach; błędy w tych danych przechodzą do wyniku.
 - Jedno wydanie, jeden moment w czasie, jedna osoba prowadząca pomiar.
 
+**Nadal przygotowujesz wydania na Yocto 4.0?** Jeśli możesz udostępnić numer CVE, nazwę receptury i jej wersję, wyślij te trzy dane na <contact@patchprovenance.com>. Bezpłatnie sprawdzę jeden wpis. Raport z kompilacji nie jest potrzebny. W [PatchProvenance](https://patchprovenance.com/) oferuję też płatny przegląd jednego obrazu.
+
 ---
 
 <a id="english"></a>
@@ -137,3 +139,5 @@ The scanner, the matching of a CVE to a version and the choice of the fix commit
 - For one package the recipe builds a single generated source file; the upstream commit is moved onto it by content, with no line changed, and four queries are its only test.
 - The pairs and version ranges come from public vulnerability data; errors there carry over into the result.
 - One release, one point in time, one person running the measurement.
+
+**Still shipping Yocto 4.0?** Email one CVE ID, recipe name and version you can share to <contact@patchprovenance.com> for a free check. No build report needed. I also offer paid per-image reviews at [PatchProvenance](https://patchprovenance.com/).
